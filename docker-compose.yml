@@ -1,0 +1,12 @@
+services:
+  yt-box:
+    build: .
+    container_name: yt-retrieval-box
+    ports:
+      - "8000:8000"
+    volumes:
+      # 將本機的 notes 資料夾掛載到容器內，使用者在 macOS 可以用 VS Code / Obsidian 直接瀏覽
+      - ./notes:/app/notes
+    environment:
+      - RETENTION_SECONDS=86400  # 24 小時過期 (秒)
+    restart: unless-stopped
